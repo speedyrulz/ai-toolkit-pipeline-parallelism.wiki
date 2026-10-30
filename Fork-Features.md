@@ -29,7 +29,7 @@ This fork follows [ostris/ai-toolkit](https://github.com/ostris/ai-toolkit) and 
 
 | Feature | Summary |
 |---|---|
-| [Sampling Extras](Sampling-Extras) | Sample-only LoRAs with strength, Karras / exponential schedulers, LCM in the UI. |
+| [Sampling Extras](Sampling-Extras) | Sample-only LoRAs with strength, Karras / exponential schedulers (LCM included), LCM in the UI. |
 | [Model Browser](Model-Browser) | Browse for local models from the Name or Path fields. |
 
 ## Fixes

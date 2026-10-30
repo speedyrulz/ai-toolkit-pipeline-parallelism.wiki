@@ -41,14 +41,15 @@ sample:
 - It applies to regular samples **and** to [Identity Eval](Identity-Eval) images.
 - Only the sampling scheduler is changed, and only for that round. The scheduler used for training is never touched.
 - The model's own time shift is kept; only the step spacing changes.
-- Schedulers that do not support it (DDPM, DDIM, PNDM) print a message and use their default spacing.
+- The **LCM** sampler supports both. It uses the same steps as ComfyUI's LCM sampler with the matching scheduler: the noise levels are spaced between the model's highest and lowest, and each one is mapped to the nearest training timestep. For example, `lcm` + `exponential` at 8 steps gives timesteps `999, 835, 622, 359, 133, 31, 5, 0`. On long runs, two low-noise steps can land on the same timestep and are merged into one.
+- Schedulers that do not support it (DDPM, DDIM, PNDM, `custom_lcm`) print a message and use their default spacing.
 - For Identity Eval, a non-default scheduler is part of the calibration fingerprint, so changing it re-runs calibration.
 
 **UI:** the **Scheduler** dropdown under **Sampler** in the **Sample** card.
 
 ## LCM sampler in the UI
 
-**LCM** is now in the UI's **Sampler** dropdown (`sample.sampler: lcm`). It only makes sense with LCM-distilled weights or an LCM LoRA, which you can add as a sample-only LoRA above.
+**LCM** is now in the UI's **Sampler** dropdown (`sample.sampler: lcm`). It only makes sense with LCM-distilled weights or an LCM LoRA, which you can add as a sample-only LoRA above. It works with the `karras` and `exponential` schedulers too, so `lcm` + `exponential` matches the ComfyUI combination.
 
 ## Fix: SDXL samples with unloaded text encoders
 
