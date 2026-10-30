@@ -8,6 +8,7 @@ This fork follows [ostris/ai-toolkit](https://github.com/ostris/ai-toolkit) and 
 |---|---|
 | [Multi-GPU Pipeline Sharding](Multi-GPU-Pipeline-Sharding) | Split a model's blocks across several GPUs so it fits when one card is too small. UI toggle for SDXL. |
 | [Device Placement](Device-Placement) | `te_device` / `vae_device` move the text encoder or VAE to another GPU. |
+| [SDXL quantization and compile](Model-Options#sdxl-quantization-and-compile-fork) | Quantize the SDXL UNet and text encoders, and use Compile Model. The Quantize / Compile card is shown for SDXL. |
 | Second GPU for sampling | `sample.helper_gpu` renders samples on a second GPU. See [Identity Eval](Identity-Eval#second-gpu-for-sampling). |
 
 ## Training quality

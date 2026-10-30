@@ -30,3 +30,4 @@ The UI also offers variants such as Turbo and edit versions. Picking them in the
 - **Pixel-space models** (`zimage_l2p`, `prx_pixel`, `iris3b`) have no VAE.
 - **Apple Silicon** is experimental.
 - **SD 1.5 in YAML:** use `arch: sd1`.
+- **SDXL** can be quantized in this fork (UNet and both text encoders). See [SDXL quantization and compile](Model-Options#sdxl-quantization-and-compile-fork). SD 1.5 cannot.

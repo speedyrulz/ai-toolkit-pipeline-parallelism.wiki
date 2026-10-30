@@ -35,7 +35,7 @@ train:
 | `max_grad_norm` | `1.0` | | Gradient clipping. |
 | `loss_type` | `mse` | | `mse`, `mae`, `pseudo_huber`, `wavelet`, `stepped` and more. |
 | `ema_config` | off | | `{use_ema: true, ema_decay: 0.99}` keeps an exponential moving average of the weights. |
-| `cache_text_embeddings` | `false` | | Encode captions once before training, then free the text encoder. |
+| `cache_text_embeddings` | `false` | | Encode captions once before training, then free the text encoder. Plain-text captions are encoded 16 at a time for models that support it, which speeds up caching with large text encoders. |
 | `unload_text_encoder` | `false` | | Encode only a blank prompt and the trigger word, then remove the text encoder. Per-image captions are ignored. |
 | `train_text_encoder` | `false` | | Also train the text encoder (older models). |
 | `noise_offset` | `0.0` | | Noise offset, for SD-era models. |

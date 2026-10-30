@@ -49,7 +49,35 @@ Large text encoders use a lot of VRAM. The options, from least to most memory sa
 3. `train.cache_text_embeddings: true`. Captions are encoded once, before training.
 4. `train.unload_text_encoder: true`. Only a blank prompt and the trigger word are encoded, then the text encoder is removed. **Per-image captions are ignored** in this mode.
 
+## SDXL quantization and compile (fork)
+
+> **Fork feature.** Upstream ignores `quantize` / `quantize_te` for SDXL and hides the card in the UI.
+
+In this fork, SDXL (and SSD-1B / Vega, which load the same way) honors the quantization settings, and the UI shows the **Quantize / Compile** card for SDXL.
+
+| Setting | What is quantized |
+|---|---|
+| `quantize` + `qtype` (UI: **Transformer**) | The UNet. `conv_in`, `conv_out` and the time / add embeddings stay full precision, because every image passes through them. With `qfloat8` the conv layers are quantized too; the `convrot*`, `uint*` and `float8` types quantize only linear layers. |
+| `quantize_te` + `qtype_te` (UI: **Text Encoder**) | Both CLIP text encoders, on their own device. |
+
+```yaml
+model:
+  arch: sdxl
+  name_or_path: stabilityai/stable-diffusion-xl-base-1.0
+  quantize: true
+  qtype: qfloat8
+  quantize_te: true
+  qtype_te: qfloat8
+```
+
+- Quantization is off by default for SDXL.
+- LoRA, LoCon (`network.conv`) and LoKr train on top of quantized layers.
+- It works with [pipeline sharding](Multi-GPU-Pipeline-Sharding): the UNet is quantized first, then split across the GPUs.
+- **Compile Model** works too. SDXL has no transformer block list, so per-block compile falls back to compiling the whole UNet, and the log says so. The first steps are slow while it compiles.
+- It has been tested on a small SDXL test model, but not yet measured on full SDXL training runs.
+
 ## Fork additions
 
 - [Multi-GPU Pipeline Sharding](Multi-GPU-Pipeline-Sharding): `pipeline_sharding`, `pipeline_devices`, `pipeline_balance`.
 - [Device Placement](Device-Placement): `te_device`, `vae_device`.
+- [SDXL quantization and compile](#sdxl-quantization-and-compile-fork), described above.

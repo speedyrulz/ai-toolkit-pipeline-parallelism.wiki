@@ -10,7 +10,7 @@ Pipeline sharding lets one training job use the VRAM of several GPUs by splittin
 - Everything else (embeddings, time embeddings, conv in/out, the final layer) stays on the **primary** GPU, and so does the loss.
 - Hooks move each block's inputs onto that block's GPU. Gradients flow back the same way through autograd.
 - LoRA / LoKr modules live on the same GPU as the layer they wrap.
-- Quantized weights work. They are moved between GPUs without being dequantized.
+- Quantized weights work. They are moved between GPUs without being dequantized. On SDXL, the UNet is [quantized](Model-Options#sdxl-quantization-and-compile-fork) first, then split.
 
 ## Configuration
 
