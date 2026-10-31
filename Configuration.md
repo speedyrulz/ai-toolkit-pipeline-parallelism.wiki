@@ -69,7 +69,7 @@ A job writes to `<training_folder>/<name>/`:
 | `config.yaml` | The config, as resolved. |
 | `<name>_000000250.safetensors` … | Step checkpoints. The final one is `<name>.safetensors`. |
 | `optimizer.pt` | Optimizer state, used for resuming. |
-| `samples/` | Sample images, named by time, step and index. |
+| `samples/` | Sample images, named `<time>_<step>_<index>.<ext>`. Every image of one round shares the time stamp and the index is zero-padded, so the files sort in prompt order (also with the [second-GPU sample helper](Identity-Eval#second-gpu-for-sampling)). |
 | `loss_log.db` | The loss history shown in the UI's loss graph. |
 | `log.txt`, `.job_config.json` | The log and config of jobs started from the UI. |
 

@@ -16,6 +16,7 @@ It appears on:
 - **Use this folder** picks the folder you are in.
 - **Up one folder**, **Models folder** and the drive buttons help you get around.
 - If the field already holds a local path, the browser opens there.
+- When you change folders quickly, a slow listing of an earlier folder cannot replace the one you are looking at.
 
 ## Where it looks
 

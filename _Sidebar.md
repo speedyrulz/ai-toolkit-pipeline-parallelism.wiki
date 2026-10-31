@@ -25,3 +25,6 @@
 - [Speech Models](Speech-Models)
 - [MiniMax-H3 Teacher Matching](MiniMax-H3-Teacher-Matching)
 - [Model Browser](Model-Browser)
+
+**History**
+- [Changelog](Changelog)

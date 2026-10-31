@@ -22,7 +22,7 @@ The alternatives are tried in the order `lr ÷ f`, `lr × f`, `lr ÷ f²`, `lr �
 | `adaptive_lr_min` | float | `1e-6` | The lowest learning rate allowed. |
 | `adaptive_lr_max` | float | `1e-2` | The highest learning rate allowed. |
 
-**Cost:** training takes about `adaptive_lr_count` times as long.
+**Cost:** training takes about `adaptive_lr_count` times as long. The batches buffered for the replay keep their latents in system RAM, not VRAM.
 
 **Restrictions and advice:**
 - Cannot be combined with EMA. The trainer refuses to start.

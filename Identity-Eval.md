@@ -80,6 +80,8 @@ The calibration is tied to a **fingerprint** of everything that affects the imag
 
 It falls back to the trainer's GPU for full fine-tunes, embeddings, adapters, a refiner, conv networks, and network types other than LoRA/LoKr.
 
+If the helper fails during a round (for example it runs out of memory on the second card), its images are rendered on the trainer's GPU, the helper is shut down, and the run continues without it. The log says `Sample helper failed`. Before 31 Oct 2026 this ended the training run.
+
 **UI:** **Second GPU for Sampling** in the **Sample** card. It is shown when more than one GPU is present and pipeline sharding is off.
 
 ## Scoring modes
@@ -99,6 +101,10 @@ The job form tells you which mode your device choices give.
 
 - Cannot be combined with [pipeline sharding](Multi-GPU-Pipeline-Sharding). The same applies to `sample.helper_gpu`.
 - Sampling must be on, because eval rounds follow sample rounds.
+
+## When something fails
+
+Identity Eval turns itself off and training continues when a scoring worker cannot start (for example a wrong `evaluator_python`), when reference preparation or calibration fails, or when the calibration fingerprint no longer matches. The log line starts with `Identity eval disabled`. A failed hand-off of the model to a scorer's GPU is reported once, not as a scoring failure on every image. Before 31 Oct 2026 several of these ended the training run.
 
 ## Output files
 
@@ -124,7 +130,7 @@ In `<training folder>/<job>/identity_eval/`:
   - a per-round table with ranks;
   - side-by-side step-0 and current images per slot, with history;
   - the reference set, including any photos that were excluded and why.
-- **Loss graph:** identity scores on a 0–100 axis; flex on its own axis.
+- **Loss graph:** identity scores on a 0–100 axis, plotted as they are (not smoothed like the loss); flex on its own axis.
 - **Job overview:** every GPU the job uses, including the sample helper and the scorers.
 
 ## Status

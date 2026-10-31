@@ -30,6 +30,10 @@ AI Toolkit is an all-in-one training suite for diffusion models (image, video an
 - [MiniMax-H3 Teacher Matching](MiniMax-H3-Teacher-Matching)
 - [Model Browser](Model-Browser)
 
+## What changed
+
+- [Changelog](Changelog): what each merge into `main` changed, with the wiki pages to read.
+
 ## Help
 
 For help with upstream features, ask in the [AI Toolkit Discord](https://discord.gg/VXmU2f5WEU). For problems with fork features, open an issue on [this repo](https://github.com/speedyrulz/ai-toolkit-pipeline-parallelism/issues).

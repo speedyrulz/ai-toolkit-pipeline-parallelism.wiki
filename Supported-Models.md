@@ -30,4 +30,6 @@ The UI also offers variants such as Turbo and edit versions. Picking them in the
 - **Pixel-space models** (`zimage_l2p`, `prx_pixel`, `iris3b`) have no VAE.
 - **Apple Silicon** is experimental.
 - **SD 1.5 in YAML:** use `arch: sd1`.
+- **SD 2.x v-prediction models:** set `model.is_v_pred: true`. Since 31 Oct 2026 they train with cached latents (the target used to be computed from the pixels).
+- **SD / SDXL on two GPUs:** `te_device` and `vae_device` work for these models too. See [Device Placement](Device-Placement).
 - **SDXL** can be quantized in this fork (UNet and both text encoders). See [SDXL quantization and compile](Model-Options#sdxl-quantization-and-compile-fork). SD 1.5 cannot.

@@ -9,7 +9,7 @@ Pipeline sharding lets one training job use the VRAM of several GPUs by splittin
 - The model's repeated blocks (transformer blocks, or `down_blocks` / `up_blocks` for SD/SDXL UNets) are divided into contiguous runs, one run per GPU, sized by weight bytes.
 - Everything else (embeddings, time embeddings, conv in/out, the final layer) stays on the **primary** GPU, and so does the loss.
 - Hooks move each block's inputs onto that block's GPU. Gradients flow back the same way through autograd.
-- LoRA / LoKr modules live on the same GPU as the layer they wrap.
+- LoRA, LoKr and full-module networks live on the same GPU as the layer they wrap, and so does the network multiplier. (Before 31 Oct 2026 a `lora` network could fail on the first step with a cross-device error; LoKr was unaffected.)
 - Quantized weights work. They are moved between GPUs without being dequantized. On SDXL, the UNet is [quantized](Model-Options#sdxl-quantization-and-compile-fork) first, then split.
 
 ## Configuration
@@ -41,7 +41,9 @@ On the **Model** card of a new job, for architectures that support it (currently
 - **GPUs**: GPU #0 is always the primary, and at least one other GPU must stay selected. Selecting every GPU leaves `pipeline_devices` unset.
 - **GPU #N Share %** slider (shown with exactly 2 GPUs, 10–90, default 50). It sets `pipeline_balance`.
 
-Turning sharding on clears **Second GPU for Sampling** and **Identity Eval**, because they cannot be combined with it.
+Turning sharding on clears **Second GPU for Sampling** and **Identity Eval**, because they cannot be combined with it. Turning it off again removes `pipeline_devices` and `pipeline_balance` from the config.
+
+A sharded job is saved with every shard GPU in its GPU list, so the **Queue** shows it under each card it uses, and the job **Overview** labels each GPU's role (primary, shard, sampling helper, scorer).
 
 ## Restrictions
 

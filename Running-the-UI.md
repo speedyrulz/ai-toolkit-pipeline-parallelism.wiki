@@ -30,6 +30,8 @@ set AI_TOOLKIT_AUTH=super_secure_password && npm run build_and_start
 $env:AI_TOOLKIT_AUTH="super_secure_password"; npm run build_and_start
 ```
 
+Since 31 Oct 2026 the API also checks its inputs: a job name must be a single folder name (no `/`, `\`, `..` or the characters `: * ? " < > |`), because it becomes a folder that is deleted together with the job, and the dataset image caption and delete routes refuse any path that resolves outside the datasets folder.
+
 ## Pages
 
 | Page | What it is for |

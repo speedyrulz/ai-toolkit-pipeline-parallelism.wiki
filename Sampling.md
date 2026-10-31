@@ -52,3 +52,5 @@ prompts:
 ## Fork additions
 
 [Sampling Extras](Sampling-Extras) covers sample-only LoRAs, Karras / exponential schedulers and LCM in the UI. [Identity Eval](Identity-Eval) adds second-GPU sampling (`sample.helper_gpu`).
+
+Since 31 Oct 2026 the files of one sample round share a time stamp and have a zero-padded index, so they sort in prompt order on the **Samples** tab even when a second GPU renders part of the round. With a separate [`te_device`](Device-Placement), sampling moves only the denoiser and VAE to the training GPU.

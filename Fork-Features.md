@@ -7,7 +7,7 @@ This fork follows [ostris/ai-toolkit](https://github.com/ostris/ai-toolkit) and 
 | Feature | Summary |
 |---|---|
 | [Multi-GPU Pipeline Sharding](Multi-GPU-Pipeline-Sharding) | Split a model's blocks across several GPUs so it fits when one card is too small. UI toggle for SDXL. |
-| [Device Placement](Device-Placement) | `te_device` / `vae_device` move the text encoder or VAE to another GPU. |
+| [Device Placement](Device-Placement) | `te_device` / `vae_device` move the text encoder or VAE to another GPU, SD / SDXL included. |
 | [SDXL quantization and compile](Model-Options#sdxl-quantization-and-compile-fork) | Quantize the SDXL UNet and text encoders, and use Compile Model. The Quantize / Compile card is shown for SDXL. |
 | Second GPU for sampling | `sample.helper_gpu` renders samples on a second GPU. See [Identity Eval](Identity-Eval#second-gpu-for-sampling). |
 
@@ -34,6 +34,9 @@ This fork follows [ostris/ai-toolkit](https://github.com/ostris/ai-toolkit) and 
 
 ## Fixes
 
+The [Changelog](Changelog) lists what each merge into `main` changed. The larger fixes:
+
+- **31 Oct 2026 codebase review** ([PR #15](https://github.com/speedyrulz/ai-toolkit-pipeline-parallelism/pull/15)): `gradient_accumulation_steps` trained on only the last batch; `max_grad_norm` was skipped for 8-bit and Automagic optimizers; a `lora` network under pipeline sharding failed on the first step; SDXL lost a `lora_path` LoRA when quantizing; JSON captions were lost with cached text embeddings; `pin_memory` did nothing; float8 weights doubled in VRAM after a dtype cast; a sample-helper or identity-eval worker failure ended the run; about a dozen GPU round trips per step removed. The full list, with what was found but left alone, is in [`docs/codebase_review_2026-10-31.md`](https://github.com/speedyrulz/ai-toolkit-pipeline-parallelism/blob/main/docs/codebase_review_2026-10-31.md).
 - SDXL sampling works with unloaded or cached text encoders.
 - `gradient_accumulation` below 1 is treated as 1.
 - Automagic respects `max_lr` after resuming.

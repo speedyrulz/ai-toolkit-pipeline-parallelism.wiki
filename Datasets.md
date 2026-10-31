@@ -16,6 +16,7 @@ my_dataset/
 - Folders are searched recursively; hidden folders are skipped.
 - **You do not need to crop or resize.** Images are downscaled (never upscaled) and grouped into aspect-ratio buckets.
 - `[trigger]` in a caption is replaced with the trigger word.
+- A caption file may start with a UTF-8 byte-order mark (Windows Notepad writes one); it is stripped rather than tokenized.
 
 In the UI, the **Datasets** page creates dataset folders, uploads images, edits captions and auto-captions.
 
@@ -35,14 +36,16 @@ datasets:
 | Key | Default | Description |
 |---|---|---|
 | `folder_path` | **required** | The dataset folder. A list of folders becomes one dataset per folder. |
-| `caption_ext` | `txt` | The caption file extension (`txt`, `json` or `caption`). |
+| `caption_ext` | `txt` | The caption file extension (`txt`, `json` or `caption`). JSON captions work with `cache_text_embeddings` (fixed 31 Oct 2026; they used to be replaced by `default_caption`). |
 | `default_caption` | none | Used when an image has no caption file. |
 | `trigger_word` | the job's trigger word | A per-dataset override. |
 | `caption_dropout_rate` | `0.0` | How often the caption is dropped. `0.05` is typical. |
-| `shuffle_tokens` / `keep_tokens` / `token_dropout_rate` | off | Shuffle or drop comma-separated tags, keeping the first N. |
+| `shuffle_tokens` / `keep_tokens` / `token_dropout_rate` | off | Shuffle or drop comma-separated tags, keeping the first N. Shuffling and dropout are off while text embeddings are cached, because each caption is encoded once. |
 | `resolution` | `512` | One size or a list. A list trains at each resolution. |
 | `buckets` / `bucket_tolerance` | `true` / `64` | Aspect-ratio bucketing. |
-| `num_repeats` | `1` | Repeat this dataset N times per epoch. |
+| `num_repeats` | `1` | Repeat this dataset N times per epoch. Repeats share one cached latent in memory instead of each holding a copy. |
+| `random_crop` | `false` | Random crops instead of the center crop. Ignored while latents are cached (a cached latent can hold only one crop); the center crop is used and a message is printed once. |
+| `pin_memory` | `false` | Pin the data loader's batches in page-locked RAM for faster copies to the GPU. Set it on the first dataset. **Fixed 31 Oct 2026:** it had no effect before. |
 | `cache_latents_to_disk` | `false` | Encode images once and keep them on disk. Saves VRAM and time. Turned off automatically when augmentations are used. |
 | `flip_x` / `flip_y` | `false` | Random horizontal / vertical flips. |
 | `is_reg` / `loss_multiplier` / `network_weight` | `false` / `1.0` / `1.0` | Regularization datasets and their weight. |
@@ -57,11 +60,13 @@ datasets:
     control_path: /data/edit/sources
 ```
 
-Some models take several control images (`control_path` as a list, or `control_path_1` … `_3` in the UI). `controls: [depth, line, pose, inpaint, mask]` generates control images automatically.
+Some models take several control images (`control_path` as a list, or `control_path_1` … `_3` in the UI). `controls: [depth, line, pose, inpaint, mask]` generates control images automatically; for models that fold the control into the text embedding, they are generated before the embeddings are cached.
+
+A control image that cannot be opened stops the run with an error naming the file. It used to reuse the previous item's control image without saying so.
 
 ## Masks
 
-`mask_path` points to a folder of masks with the same file names. White areas get more weight in the loss. `alpha_mask: true` uses the image's alpha channel instead, and `invert_mask` reverses it.
+`mask_path` points to a folder of masks with the same file names. White areas get more weight in the loss. `alpha_mask: true` uses the image's alpha channel instead, and `invert_mask` reverses it. An image without an alpha channel (RGB or palette) gives a fully opaque mask instead of an error.
 
 ## Video datasets
 

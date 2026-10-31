@@ -24,6 +24,7 @@ model:
 | `layer_offloading_transformer_percent` / `layer_offloading_text_encoder_percent` | `1.0` | The share of layers to offload: 0 = none, 1 = all. |
 | `extras_name_or_path` | `name_or_path` | Where to load the text encoder and VAE from, if different. |
 | `assistant_lora_path` | none | A *training adapter*, used to train on turbo or distilled models (the UI sets it for you). |
+| `lora_path` | none | A LoRA merged into the base model when it loads. On SDXL in this fork it is merged **before** quantization; with `quantize: true` it used to be lost. |
 | `accuracy_recovery_adapter` | none | An adapter that recovers accuracy lost by heavy quantization. Can also be written as `qtype: "uint4\|<path>"`. Cannot be combined with an assistant LoRA. |
 | `compile` / `block_compile` | `false` | `torch.compile` the model or each block. |
 | `model_kwargs` | `{}` | Architecture-specific options. |
@@ -35,7 +36,7 @@ model:
 | Type | Notes |
 |---|---|
 | `qfloat8` | The default 8-bit type. It changes to `float8` with layer offloading, and to `convrot8` on Apple Silicon. |
-| `float8` | Plain 8-bit float. |
+| `float8` | Plain 8-bit float. Its weights are stored as raw bytes, so the trainer's model-wide dtype cast cannot expand them to bf16 (which doubled their VRAM before 31 Oct 2026). |
 | `convrot8`, `convrot4`, `convrotint7` … `convrotint2`, `convrotbitnet`, `convrotw4a8` | Rotation-based quantization for lower bit widths. |
 | `uint7` … `uint2` | Integer quantization. Use with an accuracy recovery adapter for the lowest bit widths. |
 | `nvfp4` | NVIDIA FP4 (Blackwell). |
@@ -73,6 +74,8 @@ model:
 - Quantization is off by default for SDXL.
 - LoRA, LoCon (`network.conv`) and LoKr train on top of quantized layers.
 - It works with [pipeline sharding](Multi-GPU-Pipeline-Sharding): the UNet is quantized first, then split across the GPUs.
+- A base LoRA given in `lora_path` is fused into the UNet before it is quantized.
+- `te_device` / `vae_device` work for SDXL too; see [Device Placement](Device-Placement).
 - **Compile Model** works too. SDXL has no transformer block list, so per-block compile falls back to compiling the whole UNet, and the log says so. The first steps are slow while it compiles.
 - It has been tested on a small SDXL test model, but not yet measured on full SDXL training runs.
 

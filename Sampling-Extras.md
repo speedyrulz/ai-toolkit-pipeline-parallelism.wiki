@@ -18,6 +18,8 @@ sample:
 
 - They are attached with hooks, side by side with the network being trained.
 - A LoRA that fails to load, or matches no layers of the model, is skipped with a message and is not retried in later rounds.
+- Weights that cannot be attached as hooks (norm, convolution and embedding deltas) are patched into the model for the round and restored afterwards. Before 31 Oct 2026 they were dropped without a message.
+- They work on a quantized base model without dequantizing it.
 - [Identity Eval](Identity-Eval) images and the second-GPU sample helper use them too.
 
 **UI:** **Sample LoRAs** in the **Sample** card. **Add LoRA** opens a file browser, and each LoRA has a **Strength** field (-2 to 3).

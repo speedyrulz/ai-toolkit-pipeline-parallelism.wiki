@@ -70,3 +70,4 @@ There is no UI control yet; use the advanced YAML editor.
 
 - Logged values: `teacher/base_sigma`, `teacher/conditioned`, `teacher/anchor_multiplier`, `teacher/video_flow_gap_rms`, and cosine, norm-ratio, DC and AC diagnostics.
 - The loss **does not go to zero**, because the teacher and student see different inputs. Judge the run by samples, not by a falling loss.
+- Since 31 Oct 2026 the teacher captions are built by a small helper that can be pickled, so the dataloader workers and the per-item copies no longer receive a copy of the whole model. Start-up is faster and uses less system RAM.
