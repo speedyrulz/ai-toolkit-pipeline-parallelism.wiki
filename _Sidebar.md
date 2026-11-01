@@ -20,6 +20,7 @@
 - [Pipeline Sharding](Multi-GPU-Pipeline-Sharding)
 - [Device Placement](Device-Placement)
 - [Adaptive LR and Early Stop](Adaptive-LR-and-Early-Stopping)
+- [Automagic 4](Automagic-4)
 - [Identity Eval](Identity-Eval)
 - [Sampling Extras](Sampling-Extras)
 - [Speech Models](Speech-Models)

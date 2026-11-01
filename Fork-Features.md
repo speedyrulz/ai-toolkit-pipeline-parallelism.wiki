@@ -16,6 +16,7 @@ This fork follows [ostris/ai-toolkit](https://github.com/ostris/ai-toolkit) and 
 | Feature | Summary |
 |---|---|
 | [Adaptive LR and Early Stopping](Adaptive-LR-and-Early-Stopping) | Tunes the learning rate from validation loss, and stops when it plateaus. |
+| [Automagic 4](Automagic-4) | `automagic4` without upstream's runaway learning rate: holds on noisy gradients, rises on a trend, backs off on overshoot; a 12x faster step. |
 | [Identity Eval](Identity-Eval) | Scores face and body likeness against reference photos during training, checks flexibility, and ranks checkpoints. |
 | [MiniMax-H3 Teacher Matching](MiniMax-H3-Teacher-Matching) | Trains text-only MiniMax-H3 LoRAs against a teacher that sees reference images or the clip. |
 

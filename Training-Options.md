@@ -54,7 +54,7 @@ train:
 | `adamw`, `adam`, `adagrad` | Standard PyTorch optimizers. |
 | `adam8bit`, `lion8bit`, `ademamix8bit` | bitsandbytes 8-bit optimizers. |
 | `adafactor` | Very low memory; good for full fine-tunes. |
-| `automagic` (v1–v4: `automagic`, `automagic2`, `automagic3`, `automagic4`) | Adapts the learning rate per parameter on its own. Bounds are set with `optimizer_params.min_lr` / `max_lr`. |
+| `automagic` (v1–v4: `automagic`, `automagic2`, `automagic3`, `automagic4`) | Adapts the learning rate per parameter on its own. Bounds are set with `optimizer_params.min_lr` / `max_lr`. This fork's `automagic4` fixes upstream's runaway rate: see [Automagic 4](Automagic-4). |
 | `prodigyopt`, `prodigy8bit` | Learning-rate-free. An `lr` below 0.1 is replaced with 1.0. |
 | `lion` | Needs the `lion-pytorch` package. |
 
@@ -64,6 +64,7 @@ train:
 - [MiniMax-H3 Teacher Matching](MiniMax-H3-Teacher-Matching).
 - `gradient_accumulation` below 1 is treated as 1 instead of failing.
 - Automagic clamps its saved learning rates to the current `min_lr` / `max_lr` when you resume.
+- [`automagic4`](Automagic-4) holds its rate on noisy gradients instead of climbing until the LoRA turns to noise, and steps about 12x faster.
 
 ## Fixes (31 Oct 2026 review)
 
